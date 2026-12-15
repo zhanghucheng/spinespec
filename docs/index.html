@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpineSpec — Amazon KDP Full-Wrap Cover Calculator, Bleed Preflight &amp; 300-DPI PDF ($19 Once)</title>
+  <meta name="description" content="Calculate exact Amazon KDP spine width, interior gutter margins, and barcode safe zones — and export true 300-DPI print-ready full-wrap paperback PDFs 100% locally in your browser." />
+  <link rel="canonical" href="https://kdp.meloza.app/" />
+  <meta property="og:title" content="SpineSpec — Amazon KDP Full-Wrap Cover &amp; 300-DPI Print PDF Builder ($19 Once)" />
+  <meta property="og:description" content="Stop KDP bleed, spine, and barcode rejections. Export true 300-DPI full-wrap print PDFs locally for $19 once." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    
+    <header class="site-hdr">
+      <a class="brand" href="./index.html">Spine<span>Spec</span> <span class="brand-tag">KDP 300-DPI Preflight</span></a>
+      <nav class="nav-links"><a href="#tool">Cover Blueprint</a><a href="#why">Why $19 Once?</a><a href="#pricing" class="cta-sm">Get Lifetime Pro ($19)</a></nav>
+    </header>
+    
+        <section class="hero">
+          <div class="eyebrow">Built from r/KDP &amp; r/selfpublish bleed/spine rejection complaints · Zero subscription</div>
+          <h1>Stop Getting Rejected by Amazon KDP Over Spine Width, Bleed &amp; Barcode Margins.</h1>
+          <p class="lead">
+            Pick your trim size, exact page count, and paper stock → get an instant <strong>to-the-millimeter KDP full-wrap blueprint</strong>,
+            automatic <strong>79-page spine &amp; gutter preflight</strong>, and export a <strong>true 300-DPI print-ready KDP PDF</strong>
+            100% locally in your browser.
+          </p>
+          <div class="trust-strip">
+            <span>✓ Official KDP paper multipliers (White 0.002252" · Cream 0.0025" · Color)</span>
+            <span>✓ Exact 0.125" bleed + 2.0"×1.2" Barcode Safe Zone</span>
+            <span>✓ Auto-calculates interior gutter margins by page count</span>
+            <span>✓ $19 once — ditch $20/mo BookBolt &amp; $50 cover fixes</span>
+          </div>
+          
+        <div class="video-showcase">
+          <video autoplay muted loop playsinline controls poster="./assets/demo-poster.jpg">
+            <source src="./assets/spinespec-demo-16x9.mp4" type="video/mp4" />
+          </video>
+        </div>
+        </section>
+
+    <section class="tool-shell" id="tool">
+      <div class="tool-topbar">
+        <span class="pro-badge" id="ks-pro-badge">Loading...</span>
+        <span class="privacy-pill">🔒 0 KB Uploaded · Official KDP Paper Formulas</span>
+      </div>
+
+      <div class="controls-grid">
+        <div class="ctrl">
+          <label for="ks-trim">Trim Size</label>
+          <select id="ks-trim">
+            <option value="6x9">6" × 9" (Trade / Non-Fiction)</option>
+            <option value="5.5x8.5">5.5" × 8.5" (Digest / Fiction)</option>
+            <option value="5x8">5" × 8" (Pocket Fiction)</option>
+            <option value="8.5x11">8.5" × 11" (Workbook / Journal)</option>
+            <option value="8.5x8.5">8.5" × 8.5" (Children's Book)</option>
+            <option value="7x10">7" × 10" (Textbook / Guide)</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <label for="ks-pages">Interior Page Count (24–828)</label>
+          <input id="ks-pages" type="number" min="24" max="828" value="210" />
+        </div>
+        <div class="ctrl">
+          <label for="ks-paper">KDP Paper Stock</label>
+          <select id="ks-paper">
+            <option value="white_bw">White B&amp;W (0.002252"/pg)</option>
+            <option value="cream_bw">Cream B&amp;W (0.0025"/pg)</option>
+            <option value="std_color">Standard Color (0.002252"/pg)</option>
+            <option value="prem_color">Premium Color (0.002347"/pg)</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <label for="ks-bg">Wrap Background Color</label>
+          <input id="ks-bg" type="color" value="#1B2A4A" />
+        </div>
+        <div class="ctrl">
+          <label for="ks-title">Book Title (Front &amp; Spine)</label>
+          <input id="ks-title" type="text" value="THE INDIE PLAYBOOK" />
+        </div>
+        <div class="ctrl">
+          <label for="ks-subtitle">Subtitle</label>
+          <input id="ks-subtitle" type="text" value="Zero-Rejection Self-Publishing &amp; Print Formatting" />
+        </div>
+        <div class="ctrl">
+          <label for="ks-author">Author Name</label>
+          <input id="ks-author" type="text" value="ALEXANDER REED" />
+        </div>
+        <div class="ctrl">
+          <label>Optional Front Cover Art</label>
+          <input id="ks-art-file" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+          <button type="button" class="btn btn-ghost" style="width:100%;padding:8px 10px;" onclick="document.getElementById('ks-art-file').click();">🖼️ Place Front Art</button>
+        </div>
+      </div>
+
+      <div class="chk-row">
+        <label><input type="checkbox" id="ks-bleed" checked /> Interior uses Full Bleed (+0.125" outer width, +0.25" height)</label>
+        <label><input type="checkbox" id="ks-guides" checked /> Show Red Bleed, Blue Trim, Yellow Spine &amp; Barcode Guides</label>
+      </div>
+
+      <div class="specs-grid" id="ks-specs-grid"></div>
+      <div class="preflight-bar" id="ks-preflight"></div>
+      <div class="ks-status" id="ks-status">Live KDP wrap preview active — adjust page count or paper stock to see exact spine &amp; gutter updates instantly.</div>
+
+      <div class="stage-wrap">
+        <div class="stage-legend">
+          <span>RED = 0.125" BLEED · BLUE = TRIM · YELLOW = SPINE FOLD &amp; BARCODE ZONE</span>
+          <span>BACK COVER  |  SPINE  |  FRONT COVER</span>
+        </div>
+        <canvas id="ks-canvas" width="920" height="670"></canvas>
+      </div>
+
+      <div class="export-bar">
+        <button type="button" class="btn btn-dark" id="ks-btn-guide-png">⬇ Export KDP Guide Overlay PNG (Free)</button>
+        <button type="button" class="btn btn-primary" id="ks-btn-print-pdf">📘 Export 300-DPI Print-Ready KDP PDF · Pro</button>
+        <button type="button" class="btn btn-ghost" id="ks-btn-print-jpg">🖼️ Export 300-DPI Full-Wrap JPG · Pro</button>
+      </div>
+    </section>
+
+    
+        <section class="section" id="why">
+          <h2>Why KDP Authors Pay $50 Per Cover Fix — Or Waste $240/Year on Subscriptions</h2>
+          <p class="sub">One wrong 0.03-inch spine calculation or misplaced text near the 0.125" bleed line triggers days of KDP review rejection loops.</p>
+          <div class="compare-grid">
+            <div class="card">
+              <h3>😫 Guessing in Canva / Photoshop</h3>
+              <ul>
+                <li>Easy to miscalculate spine width when page count changes by 6 pages</li>
+                <li>Forgetting KDP forbids spine text under 79 pages or inside gutter bleed</li>
+                <li>Canva exports at 96/72 DPI or wrong TrimBox, triggering blurry-print flags</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>💸 BookBolt ($19.99/mo) &amp; Fiverr Fixes ($30–$80/book)</h3>
+              <ul>
+                <li>Paying $240/year forever just to wrap paperback covers cleanly</li>
+                <li>Waiting 48 hours and paying $50 every time you edit your manuscript length</li>
+                <li>Uploading unpublished manuscripts &amp; cover art to cloud servers</li>
+              </ul>
+            </div>
+            <div class="card" style="border-color:#b45309;background:#fffbf5;">
+              <h3>📐 SpineSpec Local Studio ($19 Once)</h3>
+              <ul>
+                <li><strong>Instant live wrap blueprint</strong> for 6×9, 5.5×8.5, 5×8, 8.5×11, 8.5×8.5 &amp; 7×10</li>
+                <li><strong>Exact KDP TrimBox + MediaBox PDF</strong> rendered at true 300 DPI locally</li>
+                <li><strong>Auto Barcode &amp; Spine Guard</strong> prevents the #1 KDP rejection reasons</li>
+                <li><strong>Keep the offline HTML5 studio forever</strong> — unlimited books for $19 once</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="pricing">
+          <div class="pricing-box">
+            <div class="pricing-top">
+              <div>
+                <div style="color:#fbbf24;font-weight:800;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.06em;">Founding Author Lifetime Pass</div>
+                <h2 style="text-align:left;margin:4px 0 0;color:#fff;">SpineSpec Pro + Offline KDP Studio</h2>
+              </div>
+              <div class="price-tag">$19 <small>USD once · unlimited books</small></div>
+            </div>
+            <ul>
+              <li>✓ True 300-DPI Full-Wrap Print-Ready KDP PDF (.pdf)</li>
+              <li>✓ Exact PDF MediaBox + TrimBox (zero KDP dimension errors)</li>
+              <li>✓ True 300-DPI JFIF Full-Wrap JPG export</li>
+              <li>✓ Upload custom front cover art + auto-centered spine text</li>
+              <li>✓ Exact interior bleed &amp; inside gutter margin preflight</li>
+              <li>✓ Instant download: Standalone Offline HTML5 Studio (.zip)</li>
+            </ul>
+            <a class="btn btn-primary" href="https://www.creem.io/product/prod_718qy3ps9bEmu4JVsxEf3M" target="_blank" rel="noopener">
+              Get SpineSpec Pro Lifetime ($19 One-Time) →
+            </a>
+            <div class="guarantee">Instant automated download after Creem checkout · 14-day no-questions-asked refund guarantee · support@meloza.app</div>
+          </div>
+        </section>
+    
+    <footer class="site-ftr">
+      <div>© 2026 SpineSpec by Meloza · Built for self-published KDP authors tired of bleed rejections &amp; $20/mo BookBolt subscriptions.</div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="./terms.html">Terms</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./refund.html">Refunds</a>
+        <a href="mailto:support@meloza.app">support@meloza.app</a>
+      </div>
+    </footer>
+  </div>
+  <script src="./assets/spinespec.js"></script>
+  <script data-meloza-analytics="kdp">(function(){try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|curl|wget|python/i.test(navigator.userAgent||''))return;var s='kdp',d=new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,'_'),b='https://abacus.jasoncameron.dev/hit/meloza_analytics_9f4c2e8a/';fetch(b+'pv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});fetch(b+'tot_'+s,{mode:'cors',keepalive:true}).catch(function(){});var k='_mz_uv_'+s+'_'+d;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');fetch(b+'uv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});}}catch(e){}})();</script>
+</body>
+</html>

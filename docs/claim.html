@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download SpineSpec Pro — Instant Access</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    
+    <header class="site-hdr">
+      <a class="brand" href="./index.html">Spine<span>Spec</span> <span class="brand-tag">KDP 300-DPI Preflight</span></a>
+      <nav class="nav-links"><a href="#tool">Cover Blueprint</a><a href="#why">Why $19 Once?</a><a href="#pricing" class="cta-sm">Get Lifetime Pro ($19)</a></nav>
+    </header>
+    <div class="prose">
+      <h1>Your SpineSpec Pro License &amp; Offline Studio Are Ready!</h1>
+      <p>Thank you! Pro mode is now unlocked in this browser AND your standalone offline SpineSpec Pro ZIP is decrypting locally right now.</p>
+      <div id="claim-status" class="ks-status ok">Decrypting your offline Pro package...</div>
+      <div id="claim-actions" style="display:none;margin-top:16px;gap:10px;flex-wrap:wrap;">
+        <button id="btn-redownload" class="btn btn-primary">Download SpineSpec Pro ZIP Again</button>
+        <a class="btn btn-dark" href="./index.html">Open Unlocked KDP Studio →</a>
+      </div>
+      <p style="margin-top:20px;font-size:0.88rem;color:#52525b;">Need help? Email <a href="mailto:support@meloza.app">support@meloza.app</a> with your Creem order ID.</p>
+    </div>
+    
+    <footer class="site-ftr">
+      <div>© 2026 SpineSpec by Meloza · Built for self-published KDP authors tired of bleed rejections &amp; $20/mo BookBolt subscriptions.</div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="./terms.html">Terms</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./refund.html">Refunds</a>
+        <a href="mailto:support@meloza.app">support@meloza.app</a>
+      </div>
+    </footer>
+  </div>
+  <script>
+  (async () => {
+    const statusEl = document.getElementById("claim-status");
+    const actionsEl = document.getElementById("claim-actions");
+    const btnEl = document.getElementById("btn-redownload");
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const f = params.get("f");
+      const k = params.get("k");
+      const outName = params.get("n") || "SpineSpec-Pro-Offline-v1.0.zip";
+      if (!f || !k) {
+        statusEl.className = "ks-status";
+        statusEl.textContent = "Missing download token. Please open the redirect URL from your completed Creem checkout.";
+        return;
+      }
+      window.history.replaceState(null, "", window.location.pathname);
+      try { localStorage.setItem("spinespec_pro_unlocked", "pro"); } catch (_) {}
+
+      const pad = "=".repeat((4 - (k.length % 4)) % 4);
+      const b64 = (k + pad).replace(/-/g, "+").replace(/_/g, "/");
+      const rawKey = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+
+      const resp = await fetch("./downloads/" + encodeURIComponent(f));
+      if (!resp.ok) throw new Error("Encrypted package fetch failed (" + resp.status + ")");
+      const buf = new Uint8Array(await resp.arrayBuffer());
+      const iv = buf.slice(0, 12);
+      const data = buf.slice(12);
+      const cryptoKey = await crypto.subtle.importKey("raw", rawKey, { name: "AES-GCM" }, false, ["decrypt"]);
+      const decrypted = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, cryptoKey, data);
+      const blobUrl = URL.createObjectURL(new Blob([decrypted], { type: "application/zip" }));
+
+      const trigger = () => {
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = outName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      };
+      trigger();
+      statusEl.textContent = "✓ Pro unlocked & download started: " + outName;
+      actionsEl.style.display = "flex";
+      btnEl.onclick = trigger;
+    } catch (err) {
+      statusEl.textContent = "Decryption error: " + (err && err.message ? err.message : String(err));
+    }
+  })();
+  </script>
+  <script data-meloza-analytics="kdp">(function(){try{if(location.protocol!=='https:'||navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|curl|wget|python/i.test(navigator.userAgent||''))return;var s='kdp',d=new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,'_'),b='https://abacus.jasoncameron.dev/hit/meloza_analytics_9f4c2e8a/';fetch(b+'pv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});fetch(b+'tot_'+s,{mode:'cors',keepalive:true}).catch(function(){});var k='_mz_uv_'+s+'_'+d;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');fetch(b+'uv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});}}catch(e){}})();</script>
+</body>
+</html>
